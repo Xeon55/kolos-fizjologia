@@ -581,10 +581,10 @@ body {
 }
 
 #q-logs {
-  flex: 1 1 auto;
+  flex: 0 0 auto;
   min-height: 64px;
   max-height: none;
-  overflow: hidden;
+  overflow: visible;
   padding: 8px 10px;
   border-radius: var(--radius-sm);
   background: rgba(3, 8, 15, 0.8);
@@ -812,9 +812,5 @@ body {
   #q-card {
     padding: 11px;
     gap: 8px;
-  }
-
-  #q-logs {
-    max-height: 88px;
   }
 }
