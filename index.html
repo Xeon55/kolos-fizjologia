@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <title>Кодування на зданий колос</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <canvas id="hud-canvas" aria-hidden="true"></canvas>
+  <div id="flash-overlay" class="flash-overlay" aria-hidden="true"></div>
+
+  <header id="hud-topbar">
+    <div class="hud-subject-wrap">
+      <span id="hud-status-dot" class="hud-status-dot" aria-hidden="true"></span>
+      <span id="hud-subject">СУБ'ЄКТ: АНЯ</span>
+    </div>
+    <div class="hud-luck-wrap">
+      <span class="hud-luck-label">УДАЧА</span>
+      <span id="hud-luck-value">100%</span>
+    </div>
+  </header>
+
+  <main id="app">
+    <section id="screen-start" class="screen is-active">
+      <div class="start-header">
+        <p class="eyebrow">LAB HUD // ПРОТОКОЛ ФІЗІОЛОГІЇ</p>
+        <h1 class="start-title">Кодування на зданий колос</h1>
+        <p class="start-subtitle">
+          Калібрування удачі перед колоквіумом з фізіології: 4 відкриті питання з пулу минулих років.
+        </p>
+      </div>
+
+      <div class="hold-zone">
+        <button id="btn-start" class="hold-btn" type="button" aria-label="Затисни для активації протоколу">
+          <svg class="hold-ring" viewBox="0 0 180 180" aria-hidden="true">
+            <circle class="hold-ring-bg" cx="90" cy="90" r="80"/>
+            <circle id="start-ring-progress" class="hold-ring-progress" cx="90" cy="90" r="80"/>
+          </svg>
+          <span class="hold-btn-inner">
+            <span class="hold-btn-label">СТАРТ</span>
+            <span id="start-percent">0%</span>
+          </span>
+        </button>
+        <p id="start-btn-hint" class="btn-hint">ЗАТИСНИ ДЛЯ АКТИВАЦІЇ</p>
+      </div>
+
+      <div id="start-log" class="terminal-log" aria-live="polite">
+        <span class="log-line">&gt; СИСТЕМА ГОТОВА. ОЧІКУВАННЯ БІОМЕТРИЧНОГО УТРИМАННЯ...</span>
+      </div>
+    </section>
+
+    <section id="screen-question" class="screen">
+      <div class="q-progress-header">
+        <span id="q-step-label">ПИТАННЯ 1 / 4</span>
+        <div class="step-bar" aria-hidden="true">
+          <span class="step-seg" data-step="0"></span>
+          <span class="step-seg" data-step="1"></span>
+          <span class="step-seg" data-step="2"></span>
+          <span class="step-seg" data-step="3"></span>
+        </div>
+      </div>
+
+      <article id="q-card" class="q-card">
+        <div class="q-card-top">
+          <span id="q-badge" class="q-badge">СКАНУВАННЯ БАЗИ...</span>
+        </div>
+        <h2 id="q-text" class="q-text">ІНІЦІАЛІЗАЦІЯ ПОТОКУ...</h2>
+        <div id="q-logs" class="q-logs" aria-live="polite"></div>
+        <div class="q-charge-meter">
+          <div class="q-charge-track">
+            <div id="q-charge-fill" class="q-charge-fill"></div>
+          </div>
+          <span id="q-charge-pct" class="q-charge-pct">0%</span>
+        </div>
+      </article>
+
+      <div class="hold-zone hold-zone--compact">
+        <button id="btn-charge" class="hold-btn hold-btn--charge" type="button" disabled aria-label="Затисни для отримання заряду">
+          <svg class="hold-ring" viewBox="0 0 160 160" aria-hidden="true">
+            <circle class="hold-ring-bg" cx="80" cy="80" r="70"/>
+            <circle id="charge-ring-progress" class="hold-ring-progress" cx="80" cy="80" r="70"/>
+          </svg>
+          <span class="hold-btn-inner">
+            <span class="hold-btn-label">ОТРИМАТИ ЗАРЯД</span>
+          </span>
+        </button>
+        <p id="charge-btn-hint" class="btn-hint">ОЧІКУВАННЯ ФІКСАЦІЇ ЦІЛІ...</p>
+      </div>
+    </section>
+
+    <section id="screen-finale" class="screen">
+      <div class="finale-header">
+        <p class="eyebrow">ПРОТОКОЛ УСПІШНО ЗАВЕРШЕНО</p>
+        <h1 class="finale-title">Кодування завершено! Колос здано на 5!</h1>
+        <div class="finale-luck-badge">
+          <span class="finale-luck-label">ІНДЕКС УДАЧІ</span>
+          <span id="finale-luck">9999%</span>
+        </div>
+      </div>
+
+      <ul id="finale-list" class="finale-list"></ul>
+
+      <div class="finale-message-card">
+        <p class="finale-personal">
+          Аню, усі 4 білети закодовано на ідеальне притягнення! Ти все знаєш, спокійно заходь, забирай свою п'ятірку і нехай мозок працює на 1000%.
+        </p>
+        <p class="finale-bun">
+          А після здачі на тебе чекає недоторканний бонус на смачну булочку 🥐
+        </p>
+      </div>
+
+      <button id="btn-bonus" class="bonus-btn" type="button">
+        ОТРИМАТИ СЕКРЕТНИЙ БОНУС 🎁
+      </button>
+    </section>
+  </main>
+
+  <script type="module" src="./app.js"></script>
+</body>
+</html>
